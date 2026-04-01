@@ -64,27 +64,7 @@ function DefaultHeader({ onMenuToggle }: { onMenuToggle: () => void }) {
         <span className="font-semibold text-foreground">Acme Corp</span>
       </div>
 
-      {/* Search bar - desktop only */}
-      <div className="hidden md:flex flex-1 max-w-md mx-8">
-        <div className="relative w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input
-            placeholder="Search..."
-            className="pl-10 w-full"
-          />
-        </div>
-      </div>
-
-      {/* Right side actions */}
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
-          <Bell className="h-5 w-5" />
-          <span className="absolute top-1 right-1 w-2 h-2 bg-destructive rounded-full" />
-        </Button>
-        <Button variant="ghost" size="icon" aria-label="User profile">
-          <User className="h-5 w-5" />
-        </Button>
-      </div>
+      
     </header>
   );
 }
@@ -110,7 +90,7 @@ export function BaseLayout({
   children,
   headerContent,
   sidebarContent,
-  hideHeader = false,
+  hideHeader = true,
   hideSidebar = false,
   className
 }: BaseLayoutProps) {
@@ -185,11 +165,11 @@ export function BaseLayout({
               />
             )}
 
-            {/* Sidebar wrapper - positioned fixed on mobile, static on desktop */}
+            {/* Sidebar wrapper - sticky on desktop for independent height, fixed on mobile */}
             <div
               className={cn(
                 // Mobile: fixed overlay
-                "md:relative md:translate-x-0 z-50",
+                "md:sticky md:top-0 md:h-screen md:translate-x-0 z-50",
                 isMobile && isSidebarOpen ? "fixed inset-y-0 left-0" : isMobile ? "fixed -translate-x-full" : "",
                 // Transition for smooth animations
                 "transition-all duration-300 ease-in-out"
@@ -214,7 +194,7 @@ export function BaseLayout({
           className={cn(
             "flex-1 min-h-0 transition-all duration-300",
             // Content margin/padding based on sidebar state
-            !hideSidebar && !isMobile && (isSidebarCollapsed ? "md:ml-28" : "md:ml-72"),
+            !hideSidebar && !isMobile && (isSidebarCollapsed ? "md:ml-28" : "md:ml-0"),
             // Full width on mobile when sidebar is hidden
             isMobile && "w-full"
           )}
